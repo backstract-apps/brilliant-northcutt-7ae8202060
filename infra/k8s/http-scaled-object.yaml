@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brilliant-northcutt-7ae8202060-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-5f587c-coll-1b47e9002ddf43cb8d76ebf47398118c/ # e.g. /infallible-naveen-... brilliant-northcutt-7ae8202060/
+  scaleTargetRef:
+    name: brilliant-northcutt-7ae8202060-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brilliant-northcutt-7ae8202060-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
